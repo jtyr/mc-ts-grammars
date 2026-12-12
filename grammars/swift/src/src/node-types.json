@@ -5232,10 +5232,6 @@
       "required": false,
       "types": [
         {
-          "type": "associatedtype_declaration",
-          "named": true
-        },
-        {
           "type": "class_declaration",
           "named": true
         },
@@ -10107,10 +10103,6 @@
       "required": false,
       "types": [
         {
-          "type": "associatedtype_declaration",
-          "named": true
-        },
-        {
           "type": "class_declaration",
           "named": true
         },
@@ -13069,59 +13061,7 @@
         "required": true,
         "types": [
           {
-            "type": "array_type",
-            "named": true
-          },
-          {
-            "type": "bracket_qualified_type",
-            "named": true
-          },
-          {
-            "type": "dictionary_type",
-            "named": true
-          },
-          {
-            "type": "existential_type",
-            "named": true
-          },
-          {
-            "type": "function_type",
-            "named": true
-          },
-          {
-            "type": "metatype",
-            "named": true
-          },
-          {
-            "type": "opaque_type",
-            "named": true
-          },
-          {
-            "type": "optional_type",
-            "named": true
-          },
-          {
-            "type": "protocol_composition_type",
-            "named": true
-          },
-          {
-            "type": "suppressed_constraint",
-            "named": true
-          },
-          {
             "type": "tuple_type",
-            "named": true
-          },
-          {
-            "type": "type_pack_expansion",
-            "named": true
-          },
-          {
-            "type": "type_parameter_pack",
-            "named": true
-          },
-          {
-            "type": "user_type",
             "named": true
           }
         ]
@@ -25239,10 +25179,6 @@
           "named": true
         },
         {
-          "type": "associatedtype_declaration",
-          "named": true
-        },
-        {
           "type": "await_expression",
           "named": true
         },
@@ -29809,6 +29745,10 @@
         },
         {
           "type": "property_behavior_modifier",
+          "named": true
+        },
+        {
+          "type": "type_constraints",
           "named": true
         },
         {

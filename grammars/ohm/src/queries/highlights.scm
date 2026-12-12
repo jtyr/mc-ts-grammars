@@ -1,5 +1,5 @@
-; NOTE: Order of highlight queries matters, as Tree-sitter uses the first it finds.
-; NOTE: Therefore, narrow highlight queries should be placed before broad captures.
+; NOTE: Order of highlight queries matters, as Tree-sitter uses the last one that matches.
+; NOTE: Therefore, broad captures should be placed before narrow highlight queries.
 ; ---------------------------------------------------------------------------------
 
 ; attribute
@@ -21,22 +21,6 @@
 
 (rule
   name: (identifier) @function.method)
-
-; function.builtin
-; ----------------
-
-; Lexical
-((identifier) @function.builtin
-  (#match? @function.builtin "^(any|alnum|end|digit|hexDigit|letter|space|lower|upper|caseInsensitive|listOf|nonemptyListOf|emptyListOf|applySyntactic)$")
-  (#is-not? local))
-
-; Syntactic
-((identifier) @function.builtin
-  (#match? @function.builtin "^(ListOf|NonemptyListOf|EmptyListOf)$")
-  (#is-not? local))
-
-; function.method (continuing)
-; ---------------
 
 (term
   base: (identifier) @function.method)
@@ -109,6 +93,20 @@
 
 (formals
   (identifier) @variable.parameter)
+
+; function.builtin
+; ----------------
+; NOTE: Kept last, so that built-in rules win over the broader identifier captures above.
+
+; Lexical
+((identifier) @function.builtin
+  (#match? @function.builtin "^(any|alnum|end|digit|hexDigit|letter|space|lower|upper|caseInsensitive|listOf|nonemptyListOf|emptyListOf|applySyntactic)$")
+  (#is-not? local))
+
+; Syntactic
+((identifier) @function.builtin
+  (#match? @function.builtin "^(ListOf|NonemptyListOf|EmptyListOf)$")
+  (#is-not? local))
 
 ; N/A or unused:
 ; --------------

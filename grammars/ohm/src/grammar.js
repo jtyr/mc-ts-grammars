@@ -37,7 +37,7 @@ function makeListOf(rule, symbol) {
 /**
  * Ohm grammar, refined and adapted from https://github.com/ohmjs/ohm/blob/main/packages/ohm-js/src/ohm-grammar.ohm
  */
-module.exports = grammar({
+export default grammar({
   name: "ohm",
 
   /* The name of a token that will match keywords for their extraction optimization */

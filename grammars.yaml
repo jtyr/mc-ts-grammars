@@ -448,7 +448,7 @@
 
 - language: cfengine
   url: https://github.com/olehermanse/tree-sitter-cfengine
-  ref: 26e8352edc8d93982426656f1bc19a9fa80e9378
+  ref: 658e816515ea8e91e19f1615e27e0ba72aa64c16
   metadata:
     hasParser: true
     abi: 15
@@ -1056,7 +1056,7 @@
 
 - language: erlang
   url: https://github.com/WhatsApp/tree-sitter-erlang
-  ref: d40106aa0d6077beea08c5e14b901d98ab79d224
+  ref: 050f27b277519c217b370b25e1977f1fa5da3027
   release: true
   metadata:
     hasParser: true
@@ -2639,7 +2639,7 @@
 - language: mlir
   url: https://github.com/artagnon/tree-sitter-mlir
   branch: master
-  ref: a07be11d7689880d6ad867c0dbe1d68e34ddc626
+  ref: e20d4161cf6bc4d5785226460b386c396b506161
   metadata:
     hasParser: true
     hasHighlights: true
@@ -2724,7 +2724,7 @@
 
 - language: nickel
   url: https://github.com/nickel-lang/tree-sitter-nickel
-  ref: fd65591d3c7812b0e3e733506f3f08a354a38ea6
+  ref: 993603d47173b0b6098f92a4d6a89505f719fec2
   metadata:
     hasParser: true
     hasScanner: true
@@ -2926,7 +2926,7 @@
 
 - language: ohm
   url: https://github.com/novusnota/tree-sitter-ohm
-  ref: a1de3e748a185a335b446613aaeff1eb10e83cdf
+  ref: 9b24a72929be9b587d487f765bb44f5aa77cdbb2
   metadata:
     hasParser: true
     hasScanner: true
@@ -3003,7 +3003,7 @@
 - language: perl
   url: https://github.com/tree-sitter-perl/tree-sitter-perl
   branch: master
-  ref: b5093852a9403eefd1ff87ea932bae141737d57c
+  ref: 958801eabfa4c0e4e5d7fc618d76836b65ef43a9
   release: true
   generate: true
   metadata:
@@ -3575,7 +3575,7 @@
 - language: roc
   url: https://github.com/faldor20/tree-sitter-roc
   branch: master
-  ref: 19cc6243c82b2f706810ea71fb8d89000b68b335
+  ref: dbff3e8d78c7c2defd727188466fc91d4ee61ca8
   metadata:
     hasParser: true
     hasScanner: true
@@ -3726,7 +3726,7 @@
 
 - language: sdml
   url: https://github.com/sdm-lang/tree-sitter-sdml
-  ref: 7dae983f0f827bde51eaa555230f969e312c88b1
+  ref: c8d8caab05781a423e46da6afeda586fac47e660
   metadata:
     hasParser: true
     hasHighlights: true
@@ -3808,7 +3808,7 @@
 - language: smali
   url: https://github.com/tree-sitter-grammars/tree-sitter-smali
   branch: master
-  ref: fdfa6a1febc43c7467aa7e937b87b607956f2346
+  ref: cdf4fd71a6e24cc1da5b1061420f2489fc9e8ff3
   metadata:
     hasParser: true
     hasScanner: true
@@ -3988,7 +3988,7 @@
 
 - language: ssh_client_config
   url: https://github.com/metio/tree-sitter-ssh-client-config
-  ref: 06677b8faf21b1f5fde2ddfe381516836a9d414a
+  ref: f2c06649c350e6abfd0d9fcc40d71acf04601887
   metadata:
     hasParser: true
     hasHighlights: true
@@ -4142,7 +4142,7 @@
 
 - language: swift
   url: https://github.com/alex-pinkus/tree-sitter-swift
-  ref: 1522fed823178386830423694566de6ec27afe22
+  ref: 722a65a4e1d504534a7dde2053cf6d98e746d9b3
   release: true
   generate: true
   metadata:
