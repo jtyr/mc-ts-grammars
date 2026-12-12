@@ -14,6 +14,7 @@
   ],
   "files": [
     "grammar.js",
+    "grammar/*.js",
     "tree-sitter.json",
     "binding.gyp",
     "prebuilds/**",
@@ -26,7 +27,7 @@
   "license": "Apache-2.0 OR MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/johnstonskj/tree-sitter-smdl"
+    "url": "https://github.com/sdm-lang/tree-sitter-smdl"
   },
   "dependencies": {
     "node-addon-api": "^8.5.0",
@@ -48,7 +49,7 @@
   },
   "scripts": {
     "install": "node-gyp-build",
-    "lint": "eslint grammar.js",
+    "lint": "eslint grammar.js grammar/*.js",
     "prebuildify": "prebuildify --napi --strip",
     "prestart": "tree-sitter build --wasm",
     "start": "tree-sitter playground",
