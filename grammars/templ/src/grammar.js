@@ -10,6 +10,7 @@ module.exports = grammar(GO, {
     externals: $ => [
         $._switch_element_text_chunk,
         $._element_text_chunk,
+        $._element_comment,
     ],
 
     conflicts: ($, original) => [
@@ -119,36 +120,13 @@ module.exports = grammar(GO, {
 
 
         // This matches an entire HTML comment, including its content.
+        // Scanned externally so that "-->" detection handles arbitrary
+        // dash runs correctly (e.g. <!-- foo --->).
         //
         // Example:
         //
         //    <!-- This is a comment -->
-        element_comment: $ => seq(
-            '<!--',
-            repeat(
-                choice(
-                    // Option A: Match one or more characters that are NOT hyphens '-'.
-                    // Consumes chunks of text, including newlines, up until a hyphen is encountered.
-                    /[^-]+/,
-                    // Option B: Match a hyphen '-' followed immediately by
-                    // any single character that is NOT a closing angle bracket '>'.
-                    // This rule allows hyphens within the comment content,
-                    // as long as they are not part of the closing '-->' sequence.
-                    // For example, it matches '-- ' or '-a' but will fail to match
-                    // the '-' if the next character is '>'.
-                    /-[^>]/
-                )
-                // The 'repeat' means the parser will repeatedly try 'Option A' then 'Option B'
-                // to consume as much content as possible. It stops when it encounters
-                // the sequence '-->' because:
-                // - Option A `/[^-]+/` fails immediately (sees '-').
-                // - Option B `/-[^>]/` consumes the first '-', looks at the second '-',
-                //   consumes it (since '-' is not '>'), then looks at '>'. Now `/-[^>]/` fails
-                //   because the character following the hyphen *is* '>'.
-                // Since neither choice matches, the 'repeat' block finishes.
-            ),
-            '-->'
-        ),
+        element_comment: $ => $._element_comment,
 
         // This matches an if statement in a component block.
         //
@@ -418,10 +396,7 @@ module.exports = grammar(GO, {
             '<!',
             // Case insensitive "doctype"
             /[Dd][Oo][Cc][Tt][Yy][Pp][Ee]/,
-            choice(
-                'html',
-                'HTML PUBLIC "http://www.w3.org/TR/html4/loose.dtd"',
-            ),
+            /[^<>]+/,
             '>'
         ),
 
@@ -590,7 +565,9 @@ module.exports = grammar(GO, {
 
         css_declaration: $ => seq(
             'css',
+            optional(field('receiver', $.parameter_list)),
             field('name', $._css_identifier),
+            optional(field('type_parameters', $.type_parameter_list)),
             $.parameter_list,
             $._css_block,
         ),
@@ -666,31 +643,52 @@ module.exports = grammar(GO, {
         script_element: $ => choice(
             seq(
                 $.script_tag_start,
-                optional($.script_element_text),
+                repeat(choice(
+                    $.script_go_expression,
+                    $.script_element_text,
+                )),
                 $.script_tag_end,
             ),
             $.self_closing_script_tag,
         ),
+
         // Rule to capture the text content *between* <script> and </script> tags.
-        // Requires at least one character to be present.
+        // Groups consecutive text chunks into a single node. Stops at '{{' so
+        // that Go expression interpolations can be parsed as separate
+        // script_go_expression nodes.
         // Example: In `<script> alert('Hi'); </script>`, this matches ` alert('Hi'); `
-        script_element_text: $ => repeat1(
-            choice(
-                // Option A: Match one or more characters that are NOT '<'.
-                // Consumes text chunks (including newlines) until a '<' is encountered.
-                /[^<]+/,
-                // Option B: Match '<' *only if* it's followed by a character that is NOT '/'.
-                // Allows '<' within the script content but prevents matching the start
-                // of the closing tag '</script>'. Fails when '</' is seen.
-                /<[^/]/
-            )
-            // The repetition stops just before '</script>' because neither choice A nor B
-            // can match that sequence.
+        script_element_text: $ => prec.right(repeat1($._script_element_text_chunk)),
+
+        // A single chunk of script element text. Three cases:
+        // A: characters that are NOT '<' or '{'
+        // B: a single '{' NOT followed by another '{' (allows JS function bodies
+        //    and object literals while preventing '{{' from being consumed)
+        // C: '<' NOT followed by '/' (allows '<' in JS but stops at '</script>')
+        _script_element_text_chunk: $ => choice(
+            /[^<{]+/,
+            /\{[^{]/,
+            /<[^/]/,
+        ),
+
+        // This matches a Go expression interpolation inside a <script> element.
+        //
+        // Example:
+        //
+        //   <script>
+        //     const message = "Your message: {{ msg }}";
+        //   </script>
+        //
+        // The {{ expr }} syntax is how templ injects dynamic Go values into
+        // inline scripts. See parser/v2/scriptparser.go in the templ repo.
+        script_go_expression: $ => seq(
+            '{{',
+            $._expression,
+            '}}',
         ),
         script_tag_start: $ => seq(
             '<',
             field('name', 'script'),
-            repeat($.attribute),
+            repeat($._attribute),
             '>',
         ),
         script_tag_end: $ => seq(
@@ -701,7 +699,7 @@ module.exports = grammar(GO, {
         self_closing_script_tag: $ => seq(
             '<',
             field('name', 'script'),
-            repeat($.attribute),
+            repeat($._attribute),
             '/>',
         ),
 

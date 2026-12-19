@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-earthfile",
-  "version": "0.6.0",
+  "version": "0.7.1",
   "description": "Earthfile tree-sitter grammar",
   "author": "Gaëtan Lehmann <gaetan.lehmann@gmail.com>",
   "main": "bindings/node",
@@ -12,7 +12,6 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@biomejs/biome": "^1.7.3",
     "node-addon-api": "^8.5.0",
     "node-gyp-build": "^4.8.2"
   },
@@ -25,16 +24,19 @@
     }
   },
   "devDependencies": {
+    "@biomejs/biome": "^1.7.3",
     "prebuildify": "^6.0.0",
-    "tree-sitter-cli": "^0.25.10"
+    "tree-sitter-cli": "^0.27.2"
   },
   "files": [
     "grammar.js",
+    "tree-sitter.json",
     "binding.gyp",
     "prebuilds/**",
     "bindings/node/*",
     "queries/*",
-    "src/**"
+    "src/**",
+    "*.wasm"
   ],
   "repository": "https://github.com/glehmann/tree-sitter-earthfile",
   "tree-sitter": [
