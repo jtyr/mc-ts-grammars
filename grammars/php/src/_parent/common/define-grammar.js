@@ -71,6 +71,8 @@ const OTHER_RESERVED_KEYWORD_SET = [
   'never', 'null', 'object', 'string', 'true', 'void',
 ].map(r => keyword(r, false));
 
+const RELATIVE_SCOPE_KEYWORDS = ['self', 'parent', 'static'];
+
 /**
  * The types a value can be cast to, e.g. `(int) $x`.
  *
@@ -105,8 +107,9 @@ module.exports = function defineGrammar(dialect) {
       [$.intersection_type],
       [$.if_statement],
 
-      [$.namespace_name],
+      [$._qualified_namespace_name],
       [$.heredoc_body],
+      [$.nowdoc_body],
       [$.parenthesized_expression, $.argument],
     ],
 
@@ -120,15 +123,20 @@ module.exports = function defineGrammar(dialect) {
       $.encapsed_string_chars_after_variable_heredoc,
       $._eof,
       $.heredoc_start,
+      $._quoted_heredoc_start,
       $.heredoc_end,
       $.nowdoc_string,
+      $._new_line,
+      $._qualified_name_prefix,
+      $._relative_name_prefix,
+      $._string_varname,
       $.sentinel_error, // Unused token used to indicate error recovery mode
     ],
 
     extras: $ => {
       const extras = [
         $.comment,
-        /[\s\u00A0\u200B\u2060\uFEFF]/,
+        /[ \t\r\n]/,
       ];
 
       if (dialect === 'php') {
@@ -192,7 +200,8 @@ module.exports = function defineGrammar(dialect) {
 
       text: _ => repeat1(choice(
         token(prec(-1, /</)),
-        token(prec(1, /[^\s<][^<]*/)),
+        token(prec(1, /#[^<]*/)),
+        token(/[^ \t\r\n<][^<]*/),
       )),
 
       statement: $ => choice(
@@ -280,17 +289,22 @@ module.exports = function defineGrammar(dialect) {
       _namespace_use_type: _ => choice(keyword('function'), keyword('const')),
 
       qualified_name: $ => seq(
-        field('prefix', seq(optional('\\'), optional($.namespace_name), '\\')),
-        reserved('classes', $.name),
+        field('prefix', seq(optional('\\'), optional(alias($._qualified_namespace_name, $.namespace_name)), '\\')),
+        reserved('nothing', $.name),
       ),
 
       relative_name: $ => seq(
         field('prefix', seq(
-          keyword('namespace'),
-          optional(seq('\\', $.namespace_name)),
+          alias($._relative_name_prefix, 'namespace'),
+          optional(seq('\\', alias($._qualified_namespace_name, $.namespace_name))),
           '\\',
         )),
-        reserved('classes', $.name),
+        reserved('nothing', $.name),
+      ),
+
+      _qualified_namespace_name: $ => seq(
+        alias($._qualified_name_prefix, $.name),
+        repeat(seq('\\', reserved('nothing', $.name))),
       ),
 
       _name: $ => choice(
@@ -309,12 +323,12 @@ module.exports = function defineGrammar(dialect) {
       _namespace_use_group: $ => seq(
         field('type', optional($._namespace_use_type)),
         optional('\\'),
-        $.namespace_name,
+        alias($._qualified_namespace_name, $.namespace_name),
         '\\',
         field('body', $.namespace_use_group),
       ),
 
-      namespace_use_group: $ => seq('{', commaSep1($.namespace_use_clause), '}'),
+      namespace_use_group: $ => seq('{', commaSep1($.namespace_use_clause), optional(','), '}'),
 
       trait_declaration: $ => seq(
         optional(field('attributes', $.attribute_list)),
@@ -581,8 +595,11 @@ module.exports = function defineGrammar(dialect) {
 
       property_promotion_parameter: $ => seq(
         optional(field('attributes', $.attribute_list)),
-        repeat1(field('visibility', $.visibility_modifier)),
-        optional(field('readonly', $.readonly_modifier)),
+        repeat1(choice(
+          field('visibility', $.visibility_modifier),
+          field('final', $.final_modifier),
+          field('readonly', $.readonly_modifier),
+        )),
         optional(field('type', $.type)), // Note: callable is not a valid type here, but instead of complicating the parser, we defer this checking to any intelligence using the parser
         field('name', choice($.by_ref, $.variable_name)),
         optional(seq('=', field('default_value', $.expression))),
@@ -619,6 +636,7 @@ module.exports = function defineGrammar(dialect) {
       ),
 
       named_type: $ => choice(
+        prec(-1, alias(keyword('static', false), $.name)),
         reserved('classes', $.name),
         $.qualified_name,
         $.relative_name,
@@ -644,17 +662,17 @@ module.exports = function defineGrammar(dialect) {
       ))),
 
       primitive_type: _ => choice(
-        'array',
-        'bool',
+        keyword('array'),
+        keyword('bool'),
         keyword('callable', false), // not legal in property types
         keyword('false', false),
-        'float',
-        'int',
+        keyword('float'),
+        keyword('int'),
         keyword('iterable', false),
         keyword('mixed', false),
-        'null',
-        'object',
-        'string',
+        keyword('null'),
+        keyword('object'),
+        keyword('string'),
         keyword('true', false),
         keyword('void', false),
       ),
@@ -687,7 +705,7 @@ module.exports = function defineGrammar(dialect) {
 
       exit_statement: $ => seq(
         keyword('exit'),
-        optional(seq('(', optional($.expression), ')')),
+        optional(seq('(', optional(seq($.expression, optional(','))), ')')),
         $._semicolon,
       ),
 
@@ -1279,9 +1297,7 @@ module.exports = function defineGrammar(dialect) {
       ),
 
       relative_scope: _ => prec(PREC.SCOPE, choice(
-        keyword('self'),
-        keyword('parent'),
-        keyword('static'),
+        ...RELATIVE_SCOPE_KEYWORDS.map(scope => keyword(scope)),
       )),
 
       variadic_placeholder: _ => '...',
@@ -1298,7 +1314,7 @@ module.exports = function defineGrammar(dialect) {
         optional($._argument_name),
         optional(field('reference_modifier', $.reference_modifier)),
         choice(
-          alias($.relative_scope, $.name),
+          alias(choice(keyword('self', false), keyword('parent', false)), $.name),
           $.variadic_unpacking,
           $.expression,
           $.argument_placeholder,
@@ -1308,18 +1324,12 @@ module.exports = function defineGrammar(dialect) {
       _argument_name: $ => seq(
         field('name', alias(
           choice(
-            reserved('nothing', $.name),
+            $.name,
+            ...BASE_RESERVED_KEYWORD_SET.filter(rule => !rule.source.includes(' ')),
+            ...OTHER_RESERVED_KEYWORD_SET,
             ...CAST_TYPES.map(type => keyword(type, false)),
-            keyword('fn', false),
-            keyword('function', false),
-            keyword('match', false),
-            keyword('namespace', false),
-            keyword('null', false),
-            keyword('static', false),
-            keyword('throw', false),
-            keyword('parent', false),
-            keyword('self', false),
-            /true|false/i,
+            ...RELATIVE_SCOPE_KEYWORDS.map(scope => keyword(scope, false)),
+            $.boolean,
           ),
           $.name,
         )),
@@ -1395,7 +1405,7 @@ module.exports = function defineGrammar(dialect) {
       _simple_string_member_access_expression: $ => prec(PREC.MEMBER, seq(
         field('object', $.variable_name),
         '->',
-        field('name', $.name),
+        field('name', reserved('nothing', $.name)),
       )),
 
       _simple_string_subscript_unary_expression: $ => prec.left(seq('-', $.integer)),
@@ -1403,7 +1413,7 @@ module.exports = function defineGrammar(dialect) {
       _simple_string_array_access_argument: $ => choice(
         $.integer,
         alias($._simple_string_subscript_unary_expression, $.unary_op_expression),
-        $.name,
+        reserved('nothing', $.name),
         $.variable_name,
       ),
 
@@ -1414,8 +1424,26 @@ module.exports = function defineGrammar(dialect) {
 
       _simple_string_part: $ => choice(
         alias($._simple_string_member_access_expression, $.member_access_expression),
+        alias($._legacy_string_dynamic_variable_name, $.dynamic_variable_name),
         $._simple_variable,
         alias($._simple_string_subscript_expression, $.subscript_expression),
+      ),
+
+      _legacy_string_dynamic_variable_name: $ => seq(
+        '$',
+        '{',
+        choice(
+          alias($._string_varname, $.name),
+          alias($._legacy_string_subscript_expression, $.subscript_expression),
+        ),
+        '}',
+      ),
+
+      _legacy_string_subscript_expression: $ => seq(
+        alias($._string_varname, $.name),
+        '[',
+        $.expression,
+        ']',
       ),
 
       // Note: remember to also update the is_escapable_sequence method in the
@@ -1439,29 +1467,12 @@ module.exports = function defineGrammar(dialect) {
         ),
       )),
 
-      _interpolated_string_body: $ => repeat1(
-        choice(
-          $.escape_sequence,
-          seq($.variable_name, alias($.encapsed_string_chars_after_variable, $.string_content)),
-          alias($.encapsed_string_chars, $.string_content),
-          $._simple_string_part,
-          $._complex_string_part,
-          alias('\\u', $.string_content),
-        ),
+      _interpolated_string_body: $ => interpolatedStringBody(
+        $, $.encapsed_string_chars, $.encapsed_string_chars_after_variable,
       ),
 
-      _interpolated_string_body_heredoc: $ => repeat1(
-        choice(
-          $.escape_sequence,
-          seq(
-            $.variable_name,
-            alias($.encapsed_string_chars_after_variable_heredoc, $.string_content),
-          ),
-          alias($.encapsed_string_chars_heredoc, $.string_content),
-          $._simple_string_part,
-          $._complex_string_part,
-          alias('\\u', $.string_content),
-        ),
+      _interpolated_string_body_heredoc: $ => interpolatedStringBody(
+        $, $.encapsed_string_chars_heredoc, $.encapsed_string_chars_after_variable_heredoc,
       ),
 
       encapsed_string: $ => prec.right(seq(
@@ -1484,57 +1495,43 @@ module.exports = function defineGrammar(dialect) {
       heredoc_body: $ => seq(
         $._new_line,
         repeat1(prec.right(seq(
-          optional($._new_line),
+          repeat($._new_line),
           $._interpolated_string_body_heredoc,
         ))),
       ),
 
       heredoc: $ => seq(
         token('<<<'),
-        optional('"'),
-        field('identifier', $.heredoc_start),
-        optional(token.immediate('"')),
         choice(
-          seq(
-            field('value', $.heredoc_body),
-            $._new_line,
-          ),
-          field('value', optional($.heredoc_body)),
+          field('identifier', $.heredoc_start),
+          seq('"', field('identifier', alias($._quoted_heredoc_start, $.heredoc_start)), token.immediate('"')),
+        ),
+        choice(
+          seq(field('value', $.heredoc_body), repeat1($._new_line)),
+          repeat1($._new_line),
         ),
         field('end_tag', $.heredoc_end),
       ),
 
-      _new_line: _ => /\r?\n|\r/,
-
       nowdoc_body: $ => seq(
         $._new_line,
-        repeat1($.nowdoc_string),
+        repeat1(seq(repeat($._new_line), $.nowdoc_string)),
       ),
 
       nowdoc: $ => seq(
         token('<<<'),
         '\'',
-        field('identifier', $.heredoc_start),
+        field('identifier', alias($._quoted_heredoc_start, $.heredoc_start)),
         token.immediate('\''),
         choice(
-          seq(
-            field('value', $.nowdoc_body),
-            $._new_line,
-          ),
-          field('value', optional($.nowdoc_body)),
+          seq(field('value', $.nowdoc_body), repeat1($._new_line)),
+          repeat1($._new_line),
         ),
         field('end_tag', $.heredoc_end),
       ),
 
-      _interpolated_execution_operator_body: $ => repeat1(
-        choice(
-          $.escape_sequence,
-          seq($.variable_name, alias($.execution_string_chars_after_variable, $.string_content)),
-          alias($.execution_string_chars, $.string_content),
-          $._simple_string_part,
-          $._complex_string_part,
-          alias('\\u', $.string_content),
-        ),
+      _interpolated_execution_operator_body: $ => interpolatedStringBody(
+        $, $.execution_string_chars, $.execution_string_chars_after_variable,
       ),
 
       shell_command_expression: $ => seq(
@@ -1653,11 +1650,7 @@ module.exports = function defineGrammar(dialect) {
       // for a much larger range of characters to be used in identifiers.
       //
       // See: https://www.php.net/manual/en/language.variables.basics.php
-      name: _ => {
-        // We need to side step around the whitespace characters in the extras array.
-        const range = String.raw`\u0080-\u009f\u00a1-\u200a\u200c-\u205f\u2061-\ufefe\uff00-\uffff`;
-        return new RegExp(`[_a-zA-Z${range}][_a-zA-Z${range}\\d]*`);
-      },
+      name: _ => /[_a-zA-Z\x80-\u{10ffff}][_a-zA-Z0-9\x80-\u{10ffff}]*/u,
 
       comment: _ => token(choice(
         seq(
@@ -1693,6 +1686,15 @@ function keyword(word, aliasAsWord = true) {
   if (aliasAsWord) result = alias(result, word);
   return result;
 }
+
+const interpolatedStringBody = ($, characters, afterVariable) => repeat1(choice(
+  $.escape_sequence,
+  seq($.variable_name, alias(afterVariable, $.string_content)),
+  alias(characters, $.string_content),
+  $._simple_string_part,
+  $._complex_string_part,
+  alias('\\u', $.string_content),
+));
 
 /**
  * Creates a rule to match one or more of the rules separated by a comma

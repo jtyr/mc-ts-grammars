@@ -125,6 +125,9 @@ module.exports = grammar({
     // See Ref 3. in the docs
     $._before_unary_op,
 
+    // See Ref 10. in the docs
+    $._before_list,
+
     // See Ref 4. in the docs
     $._not_in,
 
@@ -235,7 +238,7 @@ module.exports = grammar({
         optional($._terminator),
         optional(
           choice(
-            sep1(choice($.stab_clause), $._terminator),
+            $._stab_clauses,
             seq(
               sep1(choice($._expression), $._terminator),
               optional($._terminator),
@@ -248,7 +251,7 @@ module.exports = grammar({
     identifier: ($) =>
       choice(
         // See Ref 6. in the docs
-        /[_\p{Ll}\p{Lm}\p{Lo}\p{Nl}\u1885\u1886\u2118\u212E\u309B\u309C][\p{ID_Continue}]*[?!]?/u,
+        /(?:_|[^\P{ID_Start}\p{Lu}\p{Lt}])[\p{ID_Continue}]*[?!]?/u,
         "...",
       ),
 
@@ -258,7 +261,9 @@ module.exports = grammar({
 
     float: ($) => token(FLOAT),
 
-    char: ($) => /\?(.|\\.)/,
+    // Elixir allows LF but rejects CR in both plain and escaped characters.
+    // A lone backslash at EOF is a plain character.
+    char: ($) => /\?([^\r]|\\[^\r])/,
 
     boolean: ($) => choice("true", "false"),
 
@@ -389,7 +394,13 @@ module.exports = grammar({
         token.immediate(/:\s/),
       ),
 
-    list: ($) => seq("[", optional($._items_with_trailing_separator), "]"),
+    list: ($) =>
+      seq(
+        optional($._before_list),
+        "[",
+        optional($._items_with_trailing_separator),
+        "]",
+      ),
 
     tuple: ($) => seq("{", optional($._items_with_trailing_separator), "}"),
 
@@ -740,11 +751,25 @@ module.exports = grammar({
         PREC.ACCESS,
         seq(
           field("target", $._expression),
-          token.immediate("["),
-          field("key", $._expression),
+          // The immediate token forces access in `foo[1]`. Without it,
+          // `foo[1, 2]` could parse as a call with a list argument.
+          // The regular token allows whitespace, as in `[1] [2]`.
+          choice(token.immediate("["), "["),
+          choice(
+            seq(field("key", $._expression), optional(",")),
+            field(
+              "key",
+              alias($._keywords_with_trailing_separator, $.keywords),
+            ),
+          ),
           "]",
         ),
       ),
+
+    // After a trailing semicolon in the body, a newline can look like
+    // a separator between clauses. Allow it even without another clause.
+    _stab_clauses: ($) =>
+      seq(sep1($.stab_clause, $._terminator), repeat(NEWLINE)),
 
     stab_clause: ($) =>
       // Right precedence, because we want to consume body if any
@@ -814,7 +839,7 @@ module.exports = grammar({
           alias($._stab_clause_arguments_with_parentheses, $.arguments),
         ),
         field("operator", alias($._when, "when")),
-        field("right", $._expression),
+        field("right", choice($._expression, $.keywords)),
       ),
 
     _stab_clause_arguments_without_parentheses_with_guard: ($) =>
@@ -830,7 +855,7 @@ module.exports = grammar({
             alias($._stab_clause_arguments_without_parentheses, $.arguments),
           ),
           field("operator", alias($._when, "when")),
-          field("right", $._expression),
+          field("right", choice($._expression, $.keywords)),
         ),
       ),
 
@@ -849,7 +874,7 @@ module.exports = grammar({
         "fn",
         optional($._terminator),
         // See Ref 8. in the docs
-        optional(sep1($.stab_clause, $._terminator)),
+        optional($._stab_clauses),
         "end",
       ),
 
@@ -898,7 +923,7 @@ function callKeywordBlock($, start) {
     optional($._terminator),
     optional(
       choice(
-        sep1(choice($.stab_clause), $._terminator),
+        $._stab_clauses,
         seq(
           sep1(choice($._expression), $._terminator),
           optional($._terminator),
