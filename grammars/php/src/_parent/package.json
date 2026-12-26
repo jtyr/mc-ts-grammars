@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-php",
-  "version": "0.25.2",
+  "version": "0.26.0",
   "description": "PHP grammar for tree-sitter",
   "repository": "https://github.com/tree-sitter/tree-sitter-php",
   "license": "MIT",
@@ -53,7 +53,7 @@
     "*.wasm"
   ],
   "dependencies": {
-    "node-addon-api": "^8.5.0",
+    "node-addon-api": "^8.9.2",
     "node-gyp-build": "^4.8.4"
   },
   "peerDependencies": {
@@ -65,11 +65,11 @@
     }
   },
   "devDependencies": {
-    "eslint": "^9.14.0",
+    "eslint": "^9.39.5",
     "eslint-config-treesitter": "^1.0.2",
     "prebuildify": "^6.0.1",
-    "tree-sitter": "^0.25.0",
-    "tree-sitter-cli": "^0.27.0"
+    "tree-sitter": "^0.25.1",
+    "tree-sitter-cli": "^0.27.3"
   },
   "scripts": {
     "install": "node-gyp-build",

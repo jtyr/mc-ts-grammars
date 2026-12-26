@@ -533,7 +533,7 @@ module.exports = grammar(C, {
     operator_cast: $ => prec.right(1, seq(
       'operator',
       $._declaration_specifiers,
-      field('declarator', $._abstract_declarator),
+      optional(field('declarator', $._abstract_declarator)),
     )),
 
     // Avoid ambiguity between compound statement and initializer list in a construct like:
@@ -609,7 +609,12 @@ module.exports = grammar(C, {
         $.operator_cast,
         alias($.qualified_operator_cast_identifier, $.qualified_identifier),
       )),
-      field('body', choice($.compound_statement, $.try_statement)),
+      choice(
+        field('body', choice($.compound_statement, $.try_statement)),
+        $.default_method_clause,
+        $.delete_method_clause,
+        $.pure_virtual_clause,
+      ),
     ),
 
     operator_cast_declaration: $ => prec(1, seq(
@@ -618,7 +623,6 @@ module.exports = grammar(C, {
         $.operator_cast,
         alias($.qualified_operator_cast_identifier, $.qualified_identifier),
       )),
-      optional(seq('=', field('default_value', $.expression))),
       ';',
     )),
 
@@ -814,11 +818,7 @@ module.exports = grammar(C, {
       optional('inline'),
       'namespace',
       optional($.attribute_declaration),
-      field('name', optional(
-        choice(
-          $._namespace_identifier,
-          $.nested_namespace_specifier,
-        ))),
+      field('name', optional($._namespace_name)),
       field('body', $.declaration_list),
     ),
 
@@ -826,11 +826,7 @@ module.exports = grammar(C, {
       'namespace',
       field('name', $._namespace_identifier),
       '=',
-      choice(
-        $._namespace_identifier,
-        $.nested_namespace_specifier,
-        $.splice_specifier,
-      ),
+      $._namespace_name,
       ';',
     ),
 
@@ -848,16 +844,43 @@ module.exports = grammar(C, {
       ),
     )),
 
+    _namespace_name: $ => choice(
+      $._namespace_identifier,
+      $.nested_namespace_specifier,
+      $.splice_specifier,
+    ),
+
     using_declaration: $ => seq(
       repeat($.attribute_declaration),
       'using',
-      optional(choice('namespace', 'enum')),
       choice(
-        $.identifier,
-        $.qualified_identifier,
-        $.splice_type_specifier,
+        $._using_directive,
+        $._using_enum_declarator,
+        $._using_declarator_list,
       ),
       ';',
+    ),
+
+    _using_directive: $ => seq('namespace', $._namespace_name),
+
+    _using_enum_declarator: $ => seq('enum', choice(
+      $._using_id_expression,
+      $.template_type,
+      $.splice_type_specifier,
+    )),
+
+    _using_declarator_list: $ => commaSep1($._using_declarator_item),
+
+    _using_declarator_item: $ => seq(
+      optional('typename'),
+      $._using_id_expression,
+      optional('...'),
+    ),
+
+    _using_id_expression: $ => choice(
+      $.identifier,
+      $.qualified_identifier,
+      alias($.qualified_operator_cast_identifier, $.qualified_identifier),
     ),
 
     alias_declaration: $ => seq(
@@ -930,9 +953,18 @@ module.exports = grammar(C, {
 
     if_statement: $ => prec.right(seq(
       'if',
-      optional('constexpr'),
-      field('condition', $.condition_clause),
-      field('consequence', $.statement),
+      choice(
+        seq(
+          optional('constexpr'),
+          field('condition', $.condition_clause),
+          field('consequence', $.statement),
+        ),
+        seq(
+          optional('!'),
+          'consteval',
+          field('consequence', $.compound_statement),
+        ),
+      ),
       optional(field('alternative', $.else_clause)),
     )),
 
@@ -1112,9 +1144,12 @@ module.exports = grammar(C, {
     delete_expression: $ => seq(
       optional('::'),
       'delete',
-      optional(seq('[', ']')),
+      optional($._delete_array_brackets),
       $.expression,
     ),
+
+    // Prefer array-delete brackets over an empty lambda capture after 'delete'.
+    _delete_array_brackets: _ => prec(PREC.LAMBDA + 1, seq('[', ']')),
 
     field_expression: $ => seq(
       prec(PREC.FIELD, seq(
@@ -1162,7 +1197,7 @@ module.exports = grammar(C, {
     ),
 
     _requirement_clause_constraint: $ => choice(
-      // Primary expressions"
+      // Primary expressions
       $.true,
       $.false,
       $._class_name,

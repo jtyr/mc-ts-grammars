@@ -333,7 +333,7 @@
 - language: c
   url: https://github.com/tree-sitter/tree-sitter-c
   branch: master
-  ref: b780e47fc780ddc8da13afa35a3f4ed5c157823d
+  ref: d15369af3cb6031badc69eb02c809f5894bd6234
   release: true
   metadata:
     hasParser: true
@@ -366,7 +366,7 @@
 - language: c_sharp
   url: https://github.com/tree-sitter/tree-sitter-c-sharp
   branch: master
-  ref: 3db5b2b504ca9d7d2122d7b6867427960285e30b
+  ref: 5d0a9d993d8b6d0c531979d3d27158c17a033679
   release: true
   metadata:
     hasParser: true
@@ -617,7 +617,7 @@
 - language: cpp
   url: https://github.com/tree-sitter/tree-sitter-cpp
   branch: master
-  ref: c009222808634c1014f82438d4883753516a2c24
+  ref: 70095df84e82f9d022ed884aaf6d002dca0cc11d
   release: true
   metadata:
     hasParser: true
@@ -889,7 +889,7 @@
 - language: earthfile
   url: https://github.com/glehmann/tree-sitter-earthfile
   branch: stable
-  ref: 19724a996d344665aac0a3901badb2e278796bf7
+  ref: 64ab242bda32567a0107ecce6408eab0f77718fb
   metadata:
     hasParser: true
     hasScanner: true
@@ -973,7 +973,7 @@
 
 - language: elixir
   url: https://github.com/elixir-lang/tree-sitter-elixir
-  ref: 2dbaf8faffd060ae5adf5d7bddcdcd66597b7093
+  ref: 8361af680e6a25bd0cf2467f9134e452592fe841
   metadata:
     hasParser: true
     hasScanner: true
@@ -1476,7 +1476,7 @@
 
 - language: gnuplot
   url: https://github.com/dpezto/tree-sitter-gnuplot
-  ref: 98a8f48297ae34b9d9b47db46d35e4bda3e3fb23
+  ref: e91d52295f8daaa401bf2a2602dec67fa4a92925
   metadata:
     hasParser: true
     hasHighlights: true
@@ -2309,7 +2309,7 @@
 
 - language: lean
   url: https://github.com/Julian/tree-sitter-lean
-  ref: eb87b4b1387e7962652075f5d1506119a8dfdea4
+  ref: c7642ea8d749a4b03c836afeb339601426c9ab0b
   metadata:
     hasParser: true
     hasScanner: true
@@ -2498,7 +2498,7 @@
 
 - language: magik
   url: https://github.com/krn-robin/tree-sitter-magik
-  ref: 4deddbc5432a6fed168d742e7d896d50522a6cba
+  ref: f22f0213179287d1e95b9488de55aef949c3e9e0
   metadata:
     hasParser: true
     hasHighlights: true
@@ -2641,7 +2641,7 @@
 - language: mlir
   url: https://github.com/artagnon/tree-sitter-mlir
   branch: master
-  ref: 883387b78a17aa5c259753a4bcf78ad26ebe1fae
+  ref: 1750e08d16bade35bae71d980abb8c21e8244b83
   metadata:
     hasParser: true
     hasHighlights: true
@@ -3005,7 +3005,7 @@
 - language: perl
   url: https://github.com/tree-sitter-perl/tree-sitter-perl
   branch: master
-  ref: 3a6b22bc7882eac642be12e6ec92a2e7e79f50df
+  ref: 5298c166808f680500070244d50df47c7d6144da
   release: true
   generate: true
   metadata:
@@ -3029,7 +3029,7 @@
 - language: php
   url: https://github.com/tree-sitter/tree-sitter-php
   branch: master
-  ref: c1e13490bd656b8869cd47e6f74997ed46750a08
+  ref: 5c10d02ee7baab9c3dc3b269707bf8376b332b12
   release: true
   path: php
   metadata:
@@ -3110,7 +3110,7 @@
 
 - language: pod
   url: https://github.com/tree-sitter-perl/tree-sitter-pod
-  ref: ffbd7f3b7b68edaaa0532898953c627355cb1a1a
+  ref: 554dfcab10cc5864053e2fc1e7893d8e8d3dc9b3
   generate: true
   metadata:
     hasParser: true
@@ -3227,7 +3227,7 @@
 
 - language: proto
   url: https://github.com/coder3101/tree-sitter-proto
-  ref: 68a898a1715f1b0fce0d21ae6d1f4e24c60fcb2c
+  ref: d3bef82b0049d92d7f2f2b05870ff9b13c7f9eae
   release: true
   metadata:
     hasParser: true
@@ -3521,7 +3521,7 @@
 
 - language: rescript
   url: https://github.com/rescript-lang/tree-sitter-rescript
-  ref: d93f5cb4187bc233e8d76d2b19f4a2fe3084bce7
+  ref: d23cd687d509a5f8adeda8207bae71f704da7c5b
   metadata:
     hasParser: true
     hasScanner: true
@@ -3990,7 +3990,7 @@
 
 - language: ssh_client_config
   url: https://github.com/metio/tree-sitter-ssh-client-config
-  ref: c7a5e62c04f82f31402bf210e37175d98c71eb52
+  ref: 5e7b475a95c30abf85b7845c0f6551ae565dcb6e
   metadata:
     hasParser: true
     hasHighlights: true
@@ -4207,7 +4207,7 @@
 - language: systemverilog
   url: https://github.com/gmlarumbe/tree-sitter-systemverilog
   branch: master
-  ref: 2cb57bd63138f79f9c96ba59f7ac168c44550500
+  ref: b9b112a3035ad764ffae07b9b66fefd63e08fb3f
   metadata:
     hasParser: true
     hasHighlights: true
@@ -4297,7 +4297,7 @@
 - language: templ
   url: https://github.com/vrischmann/tree-sitter-templ
   branch: master
-  ref: 2121fb047a93c1778d5786a4bf4107780839e1c5
+  ref: 14b3c846ca3a48df7c6f56be9b72bba3f855e86f
   metadata:
     hasParser: true
     hasScanner: true
@@ -4314,7 +4314,7 @@
 
 - language: tera
   url: https://github.com/uncenter/tree-sitter-tera
-  ref: 5fff1363a3e474765ee8dfd546630c2a8a7c6cc4
+  ref: 72c5edefc3cb0a1be52a5722dc1daf5e1dab0629
   metadata:
     hasParser: true
     hasScanner: true
