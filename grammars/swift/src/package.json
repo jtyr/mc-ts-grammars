@@ -1,13 +1,13 @@
 {
   "name": "tree-sitter-swift",
-  "version": "0.7.4",
+  "version": "0.7.8",
   "description": "A tree-sitter grammar for the Swift programming language.",
   "main": "bindings/node/index.js",
   "types": "bindings/node",
   "scripts": {
     "install": "node-gyp-build",
-    "postinstall": "node-gyp configure && node-gyp build",
-    "build": "tree-sitter generate --no-bindings",
+    "postinstall": "node scripts/postinstall.js",
+    "build": "tree-sitter generate --abi 14",
     "build-wasm": "tree-sitter build --wasm",
     "ci": "prettier --check grammar.js",
     "test-ci": "./scripts/test-with-memcheck.sh --install-valgrind",
@@ -53,21 +53,21 @@
   "homepage": "https://github.com/alex-pinkus/tree-sitter-swift#readme",
   "dependencies": {
     "node-addon-api": "^8.0.0",
-    "node-gyp-build": "^4.8.0",
-    "tree-sitter-cli": "^0.23",
-    "which": "2.0.2"
+    "node-gyp-build": "^4.8.0"
   },
   "peerDependencies": {
-    "tree-sitter": "^0.22.1"
+    "tree-sitter": "^0.22.1 || ^0.25.0"
   },
   "peerDependenciesMeta": {
-    "tree_sitter": {
+    "tree-sitter": {
       "optional": true
     }
   },
   "devDependencies": {
-    "node-gyp": "^10.0.1",
-    "prebuildify": "^6.0.0",
-    "prettier": "2.3.2"
+    "node-gyp": "^13.2.0",
+    "prebuildify": "^6.0.1",
+    "prettier": "3.10.3",
+    "tree-sitter-cli": "0.27.3",
+    "which": "7.0.0"
   }
 }

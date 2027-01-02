@@ -12,43 +12,34 @@ const CSHARP = require("tree-sitter-c-sharp/grammar").default;
 module.exports = grammar(CSHARP, {
   name: "razor",
 
-  extras: ($) => [$.razor_comment, $.comment, /\s+/],
+  extras: ($) => [
+    $.razor_comment,
+    $.comment,
+    $.documentation_comment,
+    $._preproc_directive,
+    $.preproc_else,
+    /\s+/,
+  ],
 
   conflicts: ($, o) => [
-    [$.razor_explicit_expression, $._expression_statement_expression],
 
-    [
-      $.preproc_if,
-      $.preproc_if_in_top_level,
-      $.preproc_if_in_expression,
-      $.preproc_if_in_attribute_list,
-    ],
-    [$.preproc_if, $.preproc_if_in_top_level],
-    [$.preproc_if, $.preproc_if_in_top_level, $.preproc_if_in_expression],
-    [$.preproc_if, $.preproc_if_in_top_level, $.preproc_if_in_attribute_list],
-    [
-      $.preproc_else,
-      $.preproc_else_in_top_level,
-      $.preproc_else_in_expression,
-      $.preproc_else_in_attribute_list,
-    ],
-    [$.declaration, $.preproc_if_in_top_level],
     [$.type_declaration, $.declaration],
     [$.method_declaration, $._local_function_declaration],
-    [$.declaration, $.preproc_else_in_top_level],
-    [
-      $.preproc_elif,
-      $.preproc_elif_in_top_level,
-      $.preproc_elif_in_expression,
-      $.preproc_elif_in_attribute_list,
-    ],
 
     [$.destructor_declaration, $._simple_name],
 
-    [$.initializer_expression, $.razor_block],
     [$.field_declaration, $.local_declaration_statement],
-    ...o,
+    [$._constructor_declaration_initializer, $._simple_name],
+    [$.extension_body],
+    // Inlining moves C#'s contextual keyword conflicts to the enclosing identifier.
+    ...o.map((conflict) =>
+      conflict.map((rule) =>
+        rule.name === "_reserved_identifier" ? $.identifier : rule,
+      ),
+    ),
   ],
+
+  inline: ($, o) => [...o, $._reserved_identifier],
 
   rules: {
     compilation_unit: ($) =>
@@ -87,16 +78,6 @@ module.exports = grammar(CSHARP, {
       choice(
         $.statement,
         $._node,
-
-        $.preproc_region,
-        $.preproc_endregion,
-        $.preproc_line,
-        $.preproc_pragma,
-        $.preproc_nullable,
-        $.preproc_error,
-        $.preproc_warning,
-        $.preproc_define,
-        $.preproc_undef,
       ),
 
     block: ($) => seq("{", repeat($._csharp_nodes), "}"),
@@ -218,28 +199,166 @@ module.exports = grammar(CSHARP, {
       ),
 
     razor_block: ($) =>
-      prec.left(
-        seq(
-          alias(
-            seq($._razor_marker, optional(choice("code", "functions"))),
-            "at_block",
+      prec.dynamic(
+        1,
+        prec.left(
+          seq(
+            alias(
+              seq($._razor_marker, optional(choice("code", "functions"))),
+              "at_block",
+            ),
+            "{",
+            repeat(choice(prec.dynamic(1, $.declaration), $.statement, $._node)),
+            "}",
           ),
-          "{",
-          repeat(choice($.declaration, seq($.statement), $._node)),
-          "}",
         ),
       ),
 
     razor_explicit_expression: ($) =>
-      prec.right(
-        seq(
-          alias($._razor_marker, "at_explicit"),
-          prec.right($.parenthesized_expression),
+      prec.dynamic(
+        1,
+        prec.right(
+          seq(
+            alias($._razor_marker, "at_explicit"),
+            prec.right(
+              choice(
+                $.parenthesized_expression,
+                alias(
+                  $._parenthesized_lvalue_expression,
+                  $.parenthesized_expression,
+                ),
+              ),
+            ),
+          ),
         ),
       ),
 
+    // Razor ends an implicit expression at the first character that cannot
+    // continue a name, member access, call or index, so it is not a full C#
+    // expression: `@a + b` is `a` followed by text.
     razor_implicit_expression: ($) =>
-      seq(alias($._razor_marker, "at_implicit"), prec.left($.expression)),
+      seq(
+        alias($._razor_marker, "at_implicit"),
+        choice(
+          $._razor_implicit_value,
+          alias($._razor_implicit_await, $.await_expression),
+        ),
+      ),
+
+    _razor_implicit_await: ($) => seq("await", $._razor_implicit_value),
+
+    _razor_implicit_value: ($) =>
+      choice(
+        $._simple_name,
+        "this",
+        $.boolean_literal,
+        $.typeof_expression,
+        alias($._razor_implicit_member_access, $.member_access_expression),
+        alias($._razor_implicit_invocation, $.invocation_expression),
+        alias($._razor_implicit_element_access, $.element_access_expression),
+        alias(
+          $._razor_implicit_conditional_access,
+          $.conditional_access_expression,
+        ),
+      ),
+
+    // `a?.b`, with the rest of the chain applied to the binding as in C#.
+    _razor_implicit_conditional_access: ($) =>
+      prec.right(
+        1,
+        seq(
+          field("condition", $._razor_implicit_value),
+          alias($._conditional_member_question, "?"),
+          $._razor_implicit_binding,
+        ),
+      ),
+
+    _razor_implicit_binding: ($) =>
+      choice(
+        $.member_binding_expression,
+        alias(
+          $._razor_implicit_binding_member_access,
+          $.member_access_expression,
+        ),
+        alias($._razor_implicit_binding_invocation, $.invocation_expression),
+        alias(
+          $._razor_implicit_binding_element_access,
+          $.element_access_expression,
+        ),
+        alias(
+          $._razor_implicit_binding_conditional_access,
+          $.conditional_access_expression,
+        ),
+      ),
+
+    _razor_implicit_binding_member_access: ($) =>
+      prec.right(
+        1,
+        seq(
+          field("expression", $._razor_implicit_binding),
+          ".",
+          field("name", $._simple_name),
+        ),
+      ),
+
+    _razor_implicit_binding_invocation: ($) =>
+      prec.right(
+        1,
+        seq(
+          field("function", $._razor_implicit_binding),
+          field("arguments", $.argument_list),
+        ),
+      ),
+
+    _razor_implicit_binding_element_access: ($) =>
+      prec.right(
+        1,
+        seq(
+          field("expression", $._razor_implicit_binding),
+          field("subscript", $.bracketed_argument_list),
+        ),
+      ),
+
+    _razor_implicit_binding_conditional_access: ($) =>
+      prec.right(
+        1,
+        seq(
+          field("condition", $._razor_implicit_binding),
+          alias($._conditional_member_question, "?"),
+          $._razor_implicit_binding,
+        ),
+      ),
+
+    _razor_implicit_member_access: ($) =>
+      prec.right(
+        1,
+        seq(
+          field(
+            "expression",
+            choice($._razor_implicit_value, $.predefined_type),
+          ),
+          ".",
+          field("name", $._simple_name),
+        ),
+      ),
+
+    _razor_implicit_invocation: ($) =>
+      prec.right(
+        1,
+        seq(
+          field("function", $._razor_implicit_value),
+          field("arguments", $.argument_list),
+        ),
+      ),
+
+    _razor_implicit_element_access: ($) =>
+      prec.right(
+        1,
+        seq(
+          field("expression", $._razor_implicit_value),
+          field("subscript", $.bracketed_argument_list),
+        ),
+      ),
 
     razor_lock: ($) =>
       seq(
@@ -264,6 +383,23 @@ module.exports = grammar(CSHARP, {
         "{",
         $._blended_content,
         "}",
+      ),
+
+    // Give completed conditionals a distinct statement reduction so recovery
+    // can retain the entire if/else chain when the enclosing brace is missing.
+    statement: ($, original) =>
+      choice(original, prec.dynamic(1, prec(2, $.if_statement))),
+
+    // Keep C# "else" above Razor's precedence 10 so it remains an extracted
+    // keyword. Razor still needs its own token to win over HTML text.
+    if_statement: ($) =>
+      prec.right(
+        seq(
+          "if",
+          $._parenthesized_condition,
+          field("consequence", $.statement),
+          optional(seq(token(prec(11, "else")), field("alternative", $.statement))),
+        ),
       ),
 
     razor_if: ($) =>
@@ -382,13 +518,7 @@ module.exports = grammar(CSHARP, {
       seq(
         alias(seq($._razor_marker, "foreach"), "at_foreach"),
         "(",
-        choice(
-          seq(
-            field("type", $.type),
-            field("left", choice($.identifier, $.tuple_pattern)),
-          ),
-          field("left", $.expression),
-        ),
+        $._foreach_target,
         "in",
         field("right", $.expression),
         ")",

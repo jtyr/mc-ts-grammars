@@ -86,7 +86,7 @@
 - language: arduino
   url: https://github.com/tree-sitter-grammars/tree-sitter-arduino
   branch: master
-  ref: 11dd46c9ae25135c473c0003a133bb06a484af0c
+  ref: 61f0cd47a108c3509603e8845df8952e72f41264
   metadata:
     hasParser: true
     hasScanner: true
@@ -366,7 +366,7 @@
 - language: c_sharp
   url: https://github.com/tree-sitter/tree-sitter-c-sharp
   branch: master
-  ref: 5d0a9d993d8b6d0c531979d3d27158c17a033679
+  ref: 6996b92739cc3e9014476f05771b9f1363d93d16
   release: true
   metadata:
     hasParser: true
@@ -404,7 +404,7 @@
 - language: cairo
   url: https://github.com/tree-sitter-grammars/tree-sitter-cairo
   branch: master
-  ref: 6238f609bea233040fe927858156dee5515a0745
+  ref: 44353aae5424b6d2d9e4bd453c82ab9ef884ad9e
   metadata:
     hasParser: true
     hasScanner: true
@@ -418,7 +418,7 @@
 - language: capnp
   url: https://github.com/tree-sitter-grammars/tree-sitter-capnp
   branch: master
-  ref: 7b0883c03e5edd34ef7bcf703194204299d7099f
+  ref: a9236e530b502cdc417a98d21fe15760647ff57a
   metadata:
     hasParser: true
     hasHighlights: true
@@ -458,7 +458,7 @@
 - language: chatito
   url: https://github.com/tree-sitter-grammars/tree-sitter-chatito
   branch: master
-  ref: c0ed82c665b732395073f635c74c300f09530a7f
+  ref: 39cd55e87610010871db30e4bdad2cf312d858bd
   metadata:
     hasParser: true
     hasHighlights: true
@@ -495,7 +495,7 @@
 - language: cmake
   url: https://github.com/uyha/tree-sitter-cmake
   branch: master
-  ref: a3ec2b2144daf7132e7ee824d8cab9610523d10f
+  ref: 9581ae9e2a9424e037937c1cbc2b8c7141073815
   release: true
   metadata:
     hasParser: true
@@ -544,7 +544,7 @@
 - language: commonlisp
   url: https://github.com/theHamsta/tree-sitter-commonlisp
   branch: master
-  ref: 32323509b3d9fe96607d151c2da2c9009eb13a2f
+  ref: 78bc7494c66c03b2f394758231b4afdda2199ccd
   release: true
   metadata:
     hasParser: true
@@ -604,7 +604,7 @@
 - language: cpon
   url: https://github.com/tree-sitter-grammars/tree-sitter-cpon
   branch: master
-  ref: 594289eadfec719198e560f9d7fd243c4db678d5
+  ref: 7e33868517039c00a8f0bb3821838b7714e75b78
   metadata:
     hasParser: true
     hasHighlights: true
@@ -677,7 +677,7 @@
 - language: csv
   url: https://github.com/tree-sitter-grammars/tree-sitter-csv
   branch: master
-  ref: f6bf6e35eb0b95fbadea4bb39cb9709507fcb181
+  ref: 8a3fa76c436c7774b65318ab3471678637169398
   path: csv
   metadata:
     hasParser: true
@@ -856,7 +856,7 @@
 - language: doxygen
   url: https://github.com/tree-sitter-grammars/tree-sitter-doxygen
   branch: master
-  ref: 6069b1815b139080d6c562b5ff9ae2296cbc6602
+  ref: 2673dad31b78428e2f3e28fc0ce905792e9016af
   metadata:
     hasParser: true
     hasScanner: true
@@ -879,7 +879,7 @@
   name: xml
   url: https://github.com/tree-sitter-grammars/tree-sitter-xml
   branch: master
-  ref: 5000ae8f22d11fbe93939b05c1e37cf21117162d
+  ref: e1c7ecca3858f3b014a5ac010eb297dea3d931f7
   path: xml
   metadata:
     hasParser: true
@@ -1147,7 +1147,7 @@
 - language: firrtl
   url: https://github.com/tree-sitter-grammars/tree-sitter-firrtl
   branch: master
-  ref: 8503d3a0fe0f9e427863cb0055699ff2d29ae5f5
+  ref: ca41b40915c69079c36242eaa45849201c53e89e
   metadata:
     hasParser: true
     hasScanner: true
@@ -1170,7 +1170,7 @@
 
 - language: fluentbit
   url: https://github.com/sh-cho/tree-sitter-fluentbit
-  ref: b81574f8d61c34a69d4d4a894e1f70314f381876
+  ref: 7587a8e330f6f87658d200a033676b2f714dd19c
   metadata:
     hasParser: true
     hasHighlights: true
@@ -1179,7 +1179,7 @@
 - language: foam
   url: https://github.com/FoamScience/tree-sitter-foam
   branch: master
-  ref: f72e493dadcca6a334c113b4cbaf864460541de4
+  ref: a7e18f5b6edd1e54f19941e8a7d03d503192dbf5
   metadata:
     hasParser: true
     hasScanner: true
@@ -1260,7 +1260,7 @@
 - language: func
   url: https://github.com/tree-sitter-grammars/tree-sitter-func
   branch: master
-  ref: f780ca55e65e7d7360d0229331763e16c452fc98
+  ref: ca78b0af32a4b68b0ec973b783deba3681005f40
   metadata:
     hasParser: true
     hasHighlights: true
@@ -1358,7 +1358,7 @@
 - language: gitattributes
   url: https://github.com/tree-sitter-grammars/tree-sitter-gitattributes
   branch: master
-  ref: 8aa2846322d8d4f0711156418a51edcb149ff66a
+  ref: 7f48311d6b1a83c1a1f5a0c16f7b36e13002ca30
   metadata:
     hasParser: true
     hasHighlights: true
@@ -1453,7 +1453,7 @@
 - language: glsl
   url: https://github.com/tree-sitter-grammars/tree-sitter-glsl
   branch: master
-  ref: 24a6c8ef698e4480fecf8340d771fbcb5de8fbb4
+  ref: efcc73be71fbe9aca568b6d0caf78c1db5c2404b
   release: true
   metadata:
     hasParser: true
@@ -1476,7 +1476,7 @@
 
 - language: gnuplot
   url: https://github.com/dpezto/tree-sitter-gnuplot
-  ref: e91d52295f8daaa401bf2a2602dec67fa4a92925
+  ref: 6822dfbc7dcfec92f0fb9d8cd2ba4e18b18ad419
   metadata:
     hasParser: true
     hasHighlights: true
@@ -1543,7 +1543,7 @@
 - language: gosum
   url: https://github.com/tree-sitter-grammars/tree-sitter-go-sum
   branch: master
-  ref: 27816eb6b7315746ae9fcf711e4e1396dc1cf237
+  ref: f54d6a4e7659fce9de7305832895b25b6fc3b03c
   metadata:
     hasParser: true
     hasHighlights: true
@@ -1580,7 +1580,7 @@
 - language: gpg
   url: https://github.com/tree-sitter-grammars/tree-sitter-gpg-config
   branch: master
-  ref: 4024eb268c59204280f8ac71ef146b8ff5e737f6
+  ref: 95271efb4dd6dbfc6d9a487da9995b4b93a06ce6
   metadata:
     hasParser: true
     hasHighlights: true
@@ -1636,7 +1636,7 @@
 - language: gstlaunch
   url: https://github.com/theHamsta/tree-sitter-gstlaunch
   branch: master
-  ref: 549aef253fd38a53995cda1bf55c501174372bf7
+  ref: 801457a55a776ff95b0a0ec9cb51b6727351e779
   metadata:
     hasParser: true
     abi: 14
@@ -1660,7 +1660,7 @@
 - language: hare
   url: https://github.com/tree-sitter-grammars/tree-sitter-hare
   branch: master
-  ref: eed7ddf6a66b596906aa8ca3d40521b8278adc6f
+  ref: 7425b8cfc2fa6eb97be955e4e1303a46b1ea21da
   metadata:
     hasParser: true
     hasHighlights: true
@@ -1717,7 +1717,7 @@
 
 - language: hcl
   url: https://github.com/tree-sitter-grammars/tree-sitter-hcl
-  ref: 64ad62785d442eb4d45df3a1764962dafd5bc98b
+  ref: ab500d33245a48ddd76a95e75877c26711d31120
   release: true
   metadata:
     hasParser: true
@@ -1891,7 +1891,7 @@
 - language: hyprlang
   url: https://github.com/tree-sitter-grammars/tree-sitter-hyprlang
   branch: master
-  ref: cecd6b748107d9da1f7b4ca03ef95f1f71d93b8f
+  ref: e4f30407068eb1d1a077822668bb3f2add888124
   metadata:
     hasParser: true
     abi: 15
@@ -1970,7 +1970,7 @@
 - language: ispc
   url: https://github.com/tree-sitter-grammars/tree-sitter-ispc
   branch: master
-  ref: ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447
+  ref: 2beea753511cffdab5a8a35d308029a7fc1ed7f6
   metadata:
     hasParser: true
     hasHighlights: true
@@ -2182,7 +2182,7 @@
 - language: kconfig
   url: https://github.com/tree-sitter-grammars/tree-sitter-kconfig
   branch: master
-  ref: 9ac99fe4c0c27a35dc6f757cef534c646e944881
+  ref: 4776588e854c235bb15403cda49b2cf09c1927d0
   metadata:
     hasParser: true
     hasScanner: true
@@ -2207,7 +2207,7 @@
 - language: kdl
   url: https://github.com/tree-sitter-grammars/tree-sitter-kdl
   branch: master
-  ref: e8ff98a113e175b84b92ec2096820517c1e10a66
+  ref: d3943eaa8c4d200e1cd16b3b933f69f69f84bb82
   metadata:
     hasParser: true
     hasScanner: true
@@ -2245,7 +2245,7 @@
 - language: kotlin
   url: https://github.com/tree-sitter-grammars/tree-sitter-kotlin
   branch: master
-  ref: 3dea6dfa9c0129deb7c4315afbda806c85c41667
+  ref: 96e017a752d9f75a79ee64cc8cce4f299eb7f23b
   release: true
   metadata:
     hasParser: true
@@ -2445,7 +2445,7 @@
 - language: luadoc
   url: https://github.com/tree-sitter-grammars/tree-sitter-luadoc
   branch: master
-  ref: 4d04632a3a398b78af52e83be074883e722f40be
+  ref: b84cf3d64fc406ae155ba421bbcaf507b1e6f059
   metadata:
     hasParser: true
     hasHighlights: true
@@ -2454,7 +2454,7 @@
 - language: luap
   url: https://github.com/tree-sitter-grammars/tree-sitter-luap
   branch: master
-  ref: c134aaec6acf4fa95fe4aa0dc9aba3eacdbbe55a
+  ref: ccdc36e82e9fc2dc483320f4111f53f7162755f6
   metadata:
     hasParser: true
     hasHighlights: true
@@ -2498,7 +2498,7 @@
 
 - language: magik
   url: https://github.com/krn-robin/tree-sitter-magik
-  ref: f22f0213179287d1e95b9488de55aef949c3e9e0
+  ref: e28af214329861d9accd92ad990ac3cfe0837570
   metadata:
     hasParser: true
     hasHighlights: true
@@ -2526,7 +2526,7 @@
 
 - language: make
   url: https://github.com/tree-sitter-grammars/tree-sitter-make
-  ref: 70613f3d812cbabbd7f38d104d60a409c4008b43
+  ref: b96175ccd8f5419a1b781db4551b19bce7540f5a
   release: true
   metadata:
     hasParser: true
@@ -2630,7 +2630,7 @@
 - language: meson
   url: https://github.com/tree-sitter-grammars/tree-sitter-meson
   branch: master
-  ref: 3c4304db4aca0498c5c6e238b5e1c0050bd986da
+  ref: 6142ade1993c5ba4f4eaea28a58d08056177063c
   release: true
   metadata:
     hasParser: true
@@ -2641,7 +2641,7 @@
 - language: mlir
   url: https://github.com/artagnon/tree-sitter-mlir
   branch: master
-  ref: 1750e08d16bade35bae71d980abb8c21e8244b83
+  ref: f7890078a923a3693cfca3cc31bec11bf2672a09
   metadata:
     hasParser: true
     hasHighlights: true
@@ -2693,7 +2693,7 @@
 
 - language: nasm
   url: https://github.com/naclsn/tree-sitter-nasm
-  ref: d1b3638d017f2a8585e26dcfc66fe1df94185e30
+  ref: 55d89723f787be90ed185ac1a8a6ac26fa56670e
   metadata:
     hasParser: true
     hasHighlights: true
@@ -2762,7 +2762,7 @@
 - language: nix
   url: https://github.com/nix-community/tree-sitter-nix
   branch: master
-  ref: a122db16a4d7886c838f5ecc2183d38e35fdb921
+  ref: 962f63aa00c60182c666d2c5375b9950c740bc45
   metadata:
     hasParser: true
     hasScanner: true
@@ -2856,7 +2856,7 @@
 - language: objc
   url: https://github.com/tree-sitter-grammars/tree-sitter-objc
   branch: master
-  ref: 181a81b8f23a2d593e7ab4259981f50122909fda
+  ref: fbf8cb254f5ef8c7686f9881807f08d42d262074
   metadata:
     hasParser: true
     hasHighlights: true
@@ -2879,7 +2879,7 @@
 - language: ocaml
   url: https://github.com/tree-sitter/tree-sitter-ocaml
   branch: master
-  ref: a1c562e73ab787dcc69fdc2e5510c53bbce5364f
+  ref: a1e3f86955c513cf6237c2d21c944414e9497bf2
   release: true
   path: grammars/ocaml
   metadata:
@@ -2915,7 +2915,7 @@
 - language: odin
   url: https://github.com/tree-sitter-grammars/tree-sitter-odin
   branch: master
-  ref: d2ca8efb4487e156a60d5bd6db2598b872629403
+  ref: 5137c097d4817df3117165d8691eef81ad7b4bcd
   metadata:
     hasParser: true
     hasScanner: true
@@ -2996,7 +2996,7 @@
 - language: pem
   url: https://github.com/tree-sitter-grammars/tree-sitter-pem
   branch: master
-  ref: e525b177a229b1154fd81bc0691f943028d9e685
+  ref: e4687f12f35fc12d3425d673066646ec6cb86c1d
   metadata:
     hasParser: true
     hasHighlights: true
@@ -3029,7 +3029,7 @@
 - language: php
   url: https://github.com/tree-sitter/tree-sitter-php
   branch: master
-  ref: 5c10d02ee7baab9c3dc3b269707bf8376b332b12
+  ref: fe440b9e14feb12e63498e8287f4910d7009e0ae
   release: true
   path: php
   metadata:
@@ -3099,7 +3099,7 @@
 
 - language: po
   url: https://github.com/tree-sitter-grammars/tree-sitter-po
-  ref: bd860a0f57f697162bf28e576674be9c1500db5e
+  ref: c817fb7e7705d3228cdb70991d8839f727afd2b1
   release: true
   metadata:
     hasParser: true
@@ -3121,7 +3121,7 @@
 - language: poe_filter
   url: https://github.com/tree-sitter-grammars/tree-sitter-poe-filter
   branch: master
-  ref: 205a7d576984feb38a9fc2d8cfe729617f9e0548
+  ref: 35e76c088bff92eafcd7e07400a50a001ffc24b8
   metadata:
     hasParser: true
     hasHighlights: true
@@ -3130,7 +3130,7 @@
 - language: pony
   url: https://github.com/tree-sitter-grammars/tree-sitter-pony
   branch: master
-  ref: 73ff874ae4c9e9b45462673cbc0a1e350e2522a7
+  ref: 222ee20cd1d8dc08fc07a5309137181f26f110b6
   metadata:
     hasParser: true
     hasScanner: true
@@ -3216,7 +3216,7 @@
 - language: properties
   url: https://github.com/tree-sitter-grammars/tree-sitter-properties
   branch: master
-  ref: 6310671b24d4e04b803577b1c675d765cbd5773b
+  ref: 55f3787e8fe70348dad2b3a87a1ca0156fa74153
   release: true
   metadata:
     hasParser: true
@@ -3274,7 +3274,7 @@
 - language: psv
   url: https://github.com/tree-sitter-grammars/tree-sitter-csv
   branch: master
-  ref: f6bf6e35eb0b95fbadea4bb39cb9709507fcb181
+  ref: 8a3fa76c436c7774b65318ab3471678637169398
   path: psv
   metadata:
     hasParser: true
@@ -3353,7 +3353,7 @@
 - language: qmldir
   url: https://github.com/Decodetalkers/tree-sitter-qmldir
   branch: master
-  ref: c57e00865a1a6f1cca83340d6dad91f13df55479
+  ref: 971f59115a1fdffeb88885eb3d5cced516e6f6d5
   metadata:
     hasParser: true
     hasHighlights: true
@@ -3377,7 +3377,7 @@
 - language: query
   url: https://github.com/tree-sitter-grammars/tree-sitter-query
   branch: master
-  ref: 8e9e223812ff30854fbc912adbec696ba5f0e023
+  ref: c92c0dc9a685373e0e74cd81efc38dd19dd85199
   metadata:
     hasParser: true
     abi: 15
@@ -3438,7 +3438,7 @@
 
 - language: razor
   url: https://github.com/tris203/tree-sitter-razor
-  ref: d4664e409caaea12f73c9525484e3cf88b1cf718
+  ref: 397be7c2f607a7c739f71a9caaa899c1bbc03a82
   metadata:
     hasParser: true
     hasScanner: true
@@ -3483,7 +3483,7 @@
 - language: readline
   url: https://github.com/tree-sitter-grammars/tree-sitter-readline
   branch: master
-  ref: 6b744c527aebd12e46a5ecb3aebdb8d621a8e83e
+  ref: baea3ae0fd0cc2b48aea59c80208e0c3b72b806c
   metadata:
     hasParser: true
     hasHighlights: true
@@ -3577,7 +3577,7 @@
 - language: roc
   url: https://github.com/faldor20/tree-sitter-roc
   branch: master
-  ref: dbff3e8d78c7c2defd727188466fc91d4ee61ca8
+  ref: 49c5144fee5689d1794c009e219597a154c15c54
   metadata:
     hasParser: true
     hasScanner: true
@@ -3591,7 +3591,7 @@
 - language: ron
   url: https://github.com/tree-sitter-grammars/tree-sitter-ron
   branch: master
-  ref: 78938553b93075e638035f624973083451b29055
+  ref: 552e5aa3808fb8b05ea05e8d74bc94b40c1ffaa7
   metadata:
     hasParser: true
     hasScanner: true
@@ -3748,7 +3748,7 @@
 - language: slang
   url: https://github.com/theHamsta/tree-sitter-slang
   branch: master
-  ref: 1dbcc4abc7b3cdd663eb03d93031167d6ed19f56
+  ref: 84ebbd1effededea93ecda076d261a11608090ad
   release: true
   metadata:
     hasParser: true
@@ -3810,7 +3810,7 @@
 - language: smali
   url: https://github.com/tree-sitter-grammars/tree-sitter-smali
   branch: master
-  ref: cdf4fd71a6e24cc1da5b1061420f2489fc9e8ff3
+  ref: 3ed14a35f01cb210387b21c041822dda275af0c4
   metadata:
     hasParser: true
     hasScanner: true
@@ -3977,7 +3977,7 @@
 - language: squirrel
   url: https://github.com/tree-sitter-grammars/tree-sitter-squirrel
   branch: master
-  ref: 072c969749e66f000dba35a33c387650e203e96e
+  ref: 694541d9c55ccd4356094ed341fb1ad7cc0f474c
   metadata:
     hasParser: true
     hasScanner: true
@@ -3990,7 +3990,7 @@
 
 - language: ssh_client_config
   url: https://github.com/metio/tree-sitter-ssh-client-config
-  ref: 5e7b475a95c30abf85b7845c0f6551ae565dcb6e
+  ref: 6a501f3d904d8aff0baaa1c326e6e65458f57425
   metadata:
     hasParser: true
     hasHighlights: true
@@ -3999,7 +3999,7 @@
 - language: ssh_config
   url: https://github.com/tree-sitter-grammars/tree-sitter-ssh-config
   branch: master
-  ref: 0c35b243392268f48fd096607da192d76c843398
+  ref: 789b937047dcf03695f15a9aa50eaab8b3e50684
   metadata:
     hasParser: true
     hasHighlights: true
@@ -4116,7 +4116,7 @@
 - language: svelte
   url: https://github.com/tree-sitter-grammars/tree-sitter-svelte
   branch: master
-  ref: ae5199db47757f785e43a14b332118a5474de1a2
+  ref: 0dd632e59615fdd912c80aab8c98d0f11361a68f
   extraFiles:
     - tag.h
   metadata:
@@ -4144,7 +4144,7 @@
 
 - language: swift
   url: https://github.com/alex-pinkus/tree-sitter-swift
-  ref: 722a65a4e1d504534a7dde2053cf6d98e746d9b3
+  ref: 3f7b242a167e9cbcd9fb26e5b6e01a2caaad9e8b
   release: true
   generate: true
   metadata:
@@ -4241,7 +4241,7 @@
 - language: tablegen
   url: https://github.com/tree-sitter-grammars/tree-sitter-tablegen
   branch: master
-  ref: b1170880c61355aaf38fc06f4af7d3c55abdabc4
+  ref: e8c5d3179dbbe63b6d00e1d32b7e4b2ac90284b6
   metadata:
     hasParser: true
     hasScanner: true
@@ -4265,7 +4265,7 @@
 
 - language: tcl
   url: https://github.com/tree-sitter-grammars/tree-sitter-tcl
-  ref: 90e87ed495a04fd0bf18db4be12b7033cd7402f6
+  ref: f63a8c2dcc79ace3bfaf5cf72a4d0f87773606e4
   release: true
   metadata:
     hasParser: true
@@ -4335,7 +4335,7 @@
 
 - language: thrift
   url: https://github.com/tree-sitter-grammars/tree-sitter-thrift
-  ref: 68fd0d80943a828d9e6f49c58a74be1e9ca142cf
+  ref: b7b91859ecdb8e356f453f712ec04220691cec29
   metadata:
     hasParser: true
     hasHighlights: true
@@ -4433,7 +4433,7 @@
 - language: tsv
   url: https://github.com/tree-sitter-grammars/tree-sitter-csv
   branch: master
-  ref: f6bf6e35eb0b95fbadea4bb39cb9709507fcb181
+  ref: 8a3fa76c436c7774b65318ab3471678637169398
   path: tsv
   metadata:
     hasParser: true
@@ -4537,7 +4537,7 @@
 - language: udev
   url: https://github.com/tree-sitter-grammars/tree-sitter-udev
   branch: master
-  ref: 2fcb563a4d56a6b8e8c129252325fc6335e4acbf
+  ref: f09eda10b15d55620497d788c039a5828c7fd4aa
   metadata:
     hasParser: true
     hasHighlights: true
@@ -4547,7 +4547,7 @@
 
 - language: ungrammar
   url: https://github.com/tree-sitter-grammars/tree-sitter-ungrammar
-  ref: debd26fed283d80456ebafa33a06957b0c52e451
+  ref: 802eabc21601af9041b6e5541ccfe17d5c0124f3
   metadata:
     hasParser: true
     hasHighlights: true
@@ -4580,7 +4580,7 @@
 - language: uxntal
   url: https://github.com/tree-sitter-grammars/tree-sitter-uxntal
   branch: master
-  ref: ad9b638b914095320de85d59c49ab271603af048
+  ref: d0d8bb4bbf07129cfab608919b0d4bc601b54532
   metadata:
     hasParser: true
     hasScanner: true
@@ -4645,12 +4645,13 @@
 
 - language: vcl
   url: https://github.com/ntsk/tree-sitter-vcl
-  ref: v0.4.1
+  ref: v0.5.0
   metadata:
     hasParser: true
     hasHighlights: true
     hasFolds: true
     hasIndents: true
+    hasTags: true
     gitTags: true
     abi: 15
 
@@ -4719,7 +4720,7 @@
 
 - language: vhs
   url: https://github.com/charmbracelet/tree-sitter-vhs
-  ref: 0c6fae9d2cfc5b217bfd1fe84a7678f5917116db
+  ref: 758956ead44468745c675e0432005f05960c77ce
   metadata:
     hasParser: true
     hasHighlights: true
@@ -4727,7 +4728,7 @@
 
 - language: vim
   url: https://github.com/tree-sitter-grammars/tree-sitter-vim
-  ref: v0.8.1
+  ref: v1.0.0
   extraFiles:
     - keywords.h
   metadata:
@@ -4748,7 +4749,7 @@
 
 - language: vimdoc
   url: https://github.com/neovim/tree-sitter-vimdoc
-  ref: v4.3.0
+  ref: v5.0.0
   metadata:
     hasParser: true
     gitTags: true
@@ -4777,7 +4778,7 @@
 
 - language: vue
   url: https://github.com/tree-sitter-grammars/tree-sitter-vue
-  ref: ce8011a414fdf8091f4e4071752efc376f4afb08
+  ref: 35c8ebdd9a206da9030c7d275a6c4c69e5e3056d
   extraFiles:
     - tag.h
   metadata:
@@ -4966,7 +4967,7 @@
 - language: yaml
   url: https://github.com/tree-sitter-grammars/tree-sitter-yaml
   branch: master
-  ref: a1c4812a73ec5e089de8e441fdea3a921e8d5079
+  ref: 53883504a69172b4d9e94684ebeacf0b53dc1d83
   release: true
   extraFiles:
     - schema.core.c
@@ -4992,7 +4993,7 @@
 
 - language: yuck
   url: https://github.com/tree-sitter-grammars/tree-sitter-yuck
-  ref: 6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318
+  ref: ef16b258ed48d6d8d630568417726bd4d1cd3c28
   metadata:
     hasParser: true
     hasScanner: true
@@ -5042,7 +5043,7 @@
 - language: zig
   url: https://github.com/tree-sitter-grammars/tree-sitter-zig
   branch: master
-  ref: 6479aa13f32f701c383083d8b28360ebd682fb7d
+  ref: 6cf5c45cdfeaf7cb2691fb35927b4794380ae1f6
   metadata:
     hasParser: true
     hasHighlights: true

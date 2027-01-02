@@ -25,6 +25,7 @@ module.exports = grammar({
       $.probe_declaration,
       $.acl_declaration,
       $.subroutine_declaration,
+      $.inline_c,
     ),
 
     comment: $ => token(choice(
@@ -32,6 +33,8 @@ module.exports = grammar({
       seq('//', /.*/),
       seq('/*', /[^*]*\*+([^/*][^*]*\*+)*/, '/'),
     )),
+
+    inline_c: $ => token(/C\{([^}]|\}+[^}C])*\}+C/),
 
     vcl_declaration: $ => seq(
       'vcl',
@@ -43,23 +46,38 @@ module.exports = grammar({
 
     import_statement: $ => seq(
       'import',
-      $.identifier,
+      field('name', $.identifier),
+      optional(seq('as', field('alias', $.identifier))),
       optional(seq('from', $.string)),
       ';'
     ),
 
     include_statement: $ => seq(
       'include',
+      repeat($.include_flag),
       $.string,
       ';'
     ),
 
+    include_flag: $ => seq(
+      choice('+', '-'),
+      $.identifier
+    ),
+
     backend_declaration: $ => seq(
       'backend',
-      $.identifier,
-      '{',
-      field('properties', $.backend_properties),
-      '}'
+      field('name', $.identifier),
+      choice(
+        seq(
+          '{',
+          field('properties', $.backend_properties),
+          '}'
+        ),
+        seq(
+          alias(choice('none', 'None'), $.none),
+          ';'
+        )
+      )
     ),
 
     backend_properties: $ => repeat1($.backend_property),
@@ -77,6 +95,7 @@ module.exports = grammar({
           $.string,
           $.integer,
           $.duration,
+          $.blob,
           $.identifier,
         )),
         ';'
@@ -85,7 +104,7 @@ module.exports = grammar({
 
     probe_declaration: $ => seq(
       'probe',
-      $.identifier,
+      field('name', $.identifier),
       field('properties', $.probe_properties)
     ),
 
@@ -98,11 +117,14 @@ module.exports = grammar({
     probe_property: $ => seq(
       field('name', $.property_name),
       '=',
-      field('value', choice(
-        $.string,
-        $.integer,
-        $.duration,
-      )),
+      choice(
+        repeat1(field('value', $.string)),
+        field('value', choice(
+          $.integer,
+          $.duration,
+          $.boolean,
+        )),
+      ),
       ';'
     ),
 
@@ -110,10 +132,17 @@ module.exports = grammar({
 
     acl_declaration: $ => seq(
       'acl',
-      $.identifier,
+      field('name', $.identifier),
+      repeat($.acl_flag),
       '{',
-      field('entries', $.acl_entries),
+      optional(field('entries', $.acl_entries)),
       '}'
+    ),
+
+    acl_flag: $ => seq(
+      choice('+', '-'),
+      $.identifier,
+      optional(seq('(', $.acl_flag, ')'))
     ),
 
     acl_entries: $ => repeat1($.acl_entry),
@@ -121,16 +150,21 @@ module.exports = grammar({
     acl_entry: $ => seq(
       optional('!'),
       choice(
-        $.string,
-        seq($.string, '/', $.integer)
+        $._acl_address,
+        seq('(', optional('!'), $._acl_address, ')')
       ),
       ';'
     ),
 
+    _acl_address: $ => choice(
+      $.string,
+      seq($.string, '/', $.integer)
+    ),
+
     subroutine_declaration: $ => seq(
       'sub',
-      $.identifier,
-      $.block
+      field('name', $.identifier),
+      field('body', $.block)
     ),
 
     block: $ => seq(
@@ -147,6 +181,8 @@ module.exports = grammar({
       $.call_statement,
       $.declaration_statement,
       $.expression_statement,
+      $.inline_c,
+      $.block,
     ),
 
     expression_statement: $ => seq(
@@ -159,7 +195,7 @@ module.exports = grammar({
       field('condition', $.condition),
       field('consequence', $.block),
       repeat(seq(
-        choice('elsif', 'elseif', seq('else', 'if')),
+        choice('elsif', 'elseif', 'elif', seq('else', 'if')),
         field('condition', $.condition),
         field('alternative', $.block)
       )),
@@ -175,7 +211,7 @@ module.exports = grammar({
     set_statement: $ => seq(
       'set',
       field('left', $._expression),
-      '=',
+      field('operator', choice('=', '+=', '-=', '*=', '/=')),
       field('right', $._expression),
       ';'
     ),
@@ -201,30 +237,30 @@ module.exports = grammar({
 
     call_statement: $ => seq(
       'call',
-      $.identifier,
+      field('name', $.identifier),
       ';'
     ),
 
     declaration_statement: $ => seq(
       'new',
-      $.identifier,
+      field('name', $.identifier),
       '=',
-      choice(
+      field('value', choice(
         $.call_expression,
         $.function_call
-      ),
+      )),
       ';'
     ),
 
     call_expression: $ => choice(
-      prec(10, seq(
+      prec(11, seq(
         choice(
           $.member_expression,
           $.identifier
         ),
         $.arguments
       )),
-      prec(9, seq(
+      prec(10, seq(
         $.member_expression,
         '(',
         ')'
@@ -242,63 +278,100 @@ module.exports = grammar({
     arguments: $ => seq(
       '(',
       optional(seq(
-        $._expression,
-        repeat(seq(',', $._expression))
+        $._argument,
+        repeat(seq(',', $._argument))
       )),
       ')'
+    ),
+
+    _argument: $ => choice(
+      $._expression,
+      $.named_argument,
+    ),
+
+    named_argument: $ => seq(
+      field('name', $.identifier),
+      '=',
+      field('value', $._expression)
     ),
 
     _expression: $ => choice(
       $.binary_expression,
       $.unary_expression,
+      $.parenthesized_expression,
       $.call_expression,
       $.member_expression,
       $.string,
       $.long_string,
+      $.blob,
       $.integer,
+      $.float,
       $.duration,
+      $.bytes,
       $.boolean,
       $.identifier,
     ),
 
     binary_expression: $ => choice(
-      prec.left(1, seq($._expression, '||', $._expression)),
-      prec.left(2, seq($._expression, '&&', $._expression)),
-      prec.left(3, seq($._expression, '==', $._expression)),
-      prec.left(3, seq($._expression, '!=', $._expression)),
-      prec.left(3, seq($._expression, '~', $._expression)),
-      prec.left(3, seq($._expression, '!~', $._expression)),
-      prec.left(4, seq($._expression, '<', $._expression)),
-      prec.left(4, seq($._expression, '<=', $._expression)),
-      prec.left(4, seq($._expression, '>', $._expression)),
-      prec.left(4, seq($._expression, '>=', $._expression)),
-      prec.left(5, seq($._expression, '+', $._expression)),
-      prec.left(5, seq($._expression, '-', $._expression)),
-      prec.left(6, seq($._expression, '*', $._expression)),
-      prec.left(6, seq($._expression, '/', $._expression)),
-      prec.left(6, seq($._expression, '%', $._expression)),
+      prec.left(1, seq(field('left', $._expression), field('operator', '||'), field('right', $._expression))),
+      prec.left(2, seq(field('left', $._expression), field('operator', '&&'), field('right', $._expression))),
+      prec.left(4, seq(field('left', $._expression), field('operator', '=='), field('right', $._expression))),
+      prec.left(4, seq(field('left', $._expression), field('operator', '!='), field('right', $._expression))),
+      prec.left(4, seq(field('left', $._expression), field('operator', '~'), field('right', $._expression))),
+      prec.left(4, seq(field('left', $._expression), field('operator', '!~'), field('right', $._expression))),
+      prec.left(5, seq(field('left', $._expression), field('operator', '<'), field('right', $._expression))),
+      prec.left(5, seq(field('left', $._expression), field('operator', '<='), field('right', $._expression))),
+      prec.left(5, seq(field('left', $._expression), field('operator', '>'), field('right', $._expression))),
+      prec.left(5, seq(field('left', $._expression), field('operator', '>='), field('right', $._expression))),
+      prec.left(6, seq(field('left', $._expression), field('operator', '+'), field('right', $._expression))),
+      prec.left(6, seq(field('left', $._expression), field('operator', '-'), field('right', $._expression))),
+      prec.left(7, seq(field('left', $._expression), field('operator', '*'), field('right', $._expression))),
+      prec.left(7, seq(field('left', $._expression), field('operator', '/'), field('right', $._expression))),
+      prec.left(7, seq(field('left', $._expression), field('operator', '%'), field('right', $._expression))),
     ),
 
-    unary_expression: $ => prec(7, seq(
-      '!',
-      $._expression
-    )),
+    unary_expression: $ => choice(
+      prec(3, seq(
+        field('operator', '!'),
+        field('argument', $._expression)
+      )),
+      prec(8, seq(
+        field('operator', '-'),
+        field('argument', $._expression)
+      )),
+    ),
 
-    member_expression: $ => prec.left(8, seq(
-      $.identifier,
+    parenthesized_expression: $ => seq(
+      '(',
+      $._expression,
+      ')'
+    ),
+
+    member_expression: $ => prec.left(9, seq(
+      choice(
+        $.identifier,
+        $.call_expression,
+        $.parenthesized_expression,
+      ),
       repeat1(seq('.', $.identifier))
     )),
 
     string: $ => /"([^"\\]|\\.)*"/,
 
     long_string: $ => token(choice(
-      seq('{"', repeat(choice(/[^"}]/, /"[^}]/)), '"}'),
+      /\{"([^"]|"+[^"}])*"+\}/,
       seq('"""', /(.|\n|\r)*?/, '"""'),
     )),
 
+    blob: $ => /:[A-Za-z0-9+\/]*={0,2}:/,
+
     integer: $ => /\d+/,
 
+    float: $ => /\d+\.\d+/,
+
     duration: $ => /\d+(\.\d+)?(ms|s|m|h|d|w|y)/,
+
+    bytes: $ => /\d+(\.\d+)?(B|KB|MB|GB|TB)/,
 
     boolean: $ => choice('true', 'false'),
 
