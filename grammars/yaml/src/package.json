@@ -1,7 +1,8 @@
 {
   "name": "@tree-sitter-grammars/tree-sitter-yaml",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "description": "YAML grammar for tree-sitter",
+  "type": "module",
   "repository": "https://github.com/tree-sitter-grammars/tree-sitter-yaml",
   "license": "MIT",
   "author": {
@@ -38,13 +39,12 @@
     "node-gyp-build": "^4.8.4"
   },
   "devDependencies": {
-    "eslint": "^9.16.0",
-    "eslint-config-treesitter": "^1.0.2",
     "prebuildify": "^6.0.1",
-    "tree-sitter-cli": "^0.25.4"
+    "tree-sitter": "^0.25.0",
+    "tree-sitter-cli": "^0.27.3"
   },
   "peerDependencies": {
-    "tree-sitter": "^0.22.4"
+    "tree-sitter": "^0.25.0"
   },
   "peerDependenciesMeta": {
     "tree-sitter": {
@@ -53,7 +53,6 @@
   },
   "scripts": {
     "install": "node-gyp-build",
-    "lint": "eslint grammar.js",
     "prestart": "tree-sitter build --wasm",
     "start": "tree-sitter playground",
     "test": "node --test bindings/node/*_test.js"

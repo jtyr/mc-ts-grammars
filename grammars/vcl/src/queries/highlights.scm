@@ -8,9 +8,11 @@
   "import"
   "include"
   "from"
+  "as"
   "if"
   "elsif"
   "elseif"
+  "elif"
   "else"
   "return"
   "set"
@@ -22,6 +24,10 @@
 ;; Operators
 [
   "="
+  "+="
+  "-="
+  "*="
+  "/="
   "=="
   "!="
   "~"
@@ -56,9 +62,13 @@
 ;; Literals
 (string) @string
 (long_string) @string
+(blob) @string.special
 (integer) @number
+(float) @number
 (duration) @number
+(bytes) @number
 (boolean) @boolean
+(none) @constant.builtin
 (version) @number
 
 ;; Comments
@@ -67,36 +77,60 @@
 ;; Identifiers
 (identifier) @variable
 
-;; Special identifiers (built-in subroutines and variables)
-((identifier) @function.builtin
-  (#match? @function.builtin "^vcl_"))
+;; Built-in variables
+(member_expression
+  .
+  (identifier) @variable.builtin
+  (#match? @variable.builtin "^(req|req_top|bereq|beresp|resp|obj|client|server|local|remote|sess|storage)$"))
 
 ((identifier) @variable.builtin
-  (#match? @variable.builtin "^(req|bereq|beresp|resp|obj|client|server|storage|now)$"))
+  (#eq? @variable.builtin "now"))
 
 ;; Function calls and subroutine declarations
 (subroutine_declaration
-  (identifier) @function)
+  name: (identifier) @function)
 
 (call_statement
+  name: (identifier) @function)
+
+(call_expression
+  .
   (identifier) @function)
 
 (call_expression
+  .
+  (member_expression
+    (identifier) @function .))
+
+(function_call
+  .
   (identifier) @function)
 
 (function_call
-  (identifier) @function)
+  .
+  (member_expression
+    (identifier) @function .))
+
+;; Built-in subroutines
+(subroutine_declaration
+  name: (identifier) @function.builtin
+  (#match? @function.builtin "^vcl_"))
 
 (return_statement
   (identifier) @constant)
 
+(named_argument
+  name: (identifier) @variable.parameter)
+
+(include_flag
+  (identifier) @attribute)
+
 ;; ACL declarations
 (acl_declaration
-  (identifier) @type)
+  name: (identifier) @type)
+
+(acl_flag
+  (identifier) @attribute)
 
 ;; Property names
 (property_name) @property
-
-;; Member expressions
-(member_expression
-  (identifier) @variable)

@@ -19,7 +19,7 @@ const PREC = {
 
 const interleaved1 = (rule, delim) => seq(rule, repeat(seq(delim, rule)));
 
-module.exports = grammar({
+export default grammar({
   name: 'tcl',
 
   word: $ => $.simple_word,
@@ -332,6 +332,7 @@ module.exports = grammar({
     elseif: $ => seq(
       'elseif',
       field('condition', $.expr),
+      optional('then'),
       field('consequence', $._word),
     ),
 
@@ -343,6 +344,7 @@ module.exports = grammar({
     if: $ => seq(
       'if',
       field('condition', $.expr),
+      optional('then'),
       field('consequence', $._word),
       repeat(field('alternative', $.elseif)),
       optional(field('alternative', $.else)),

@@ -8,9 +8,9 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-const HTML = require('../../html/src/grammar');
+import HTML from 'tree-sitter-html/grammar.js';
 
-module.exports = grammar(HTML, {
+export default grammar(HTML, {
   name: 'svelte',
 
   conflicts: $ => [
@@ -39,11 +39,6 @@ module.exports = grammar(HTML, {
     ':',
   ],
 
-  extras: $ => [
-    $.comment,
-    /\s+/,
-  ],
-
   supertypes: $ => [
     $._node,
   ],
@@ -69,7 +64,7 @@ module.exports = grammar(HTML, {
     _single_quoted_attribute_value: $ => repeat1(
       choice(
         // Either any random non-expression piece of string…
-        /[^{']+/,
+        token.immediate(/[^{']+/),
         // …or an expression.
         $.expression,
       ),
@@ -78,7 +73,7 @@ module.exports = grammar(HTML, {
     _double_quoted_attribute_value: $ => repeat1(
       choice(
         // Either any random non-expression piece of string…
-        /[^{"]+/,
+        token.immediate(/[^{"]+/),
         // …or an expression.
         $.expression,
       ),
@@ -299,9 +294,18 @@ module.exports = grammar(HTML, {
 
     attribute_name: _ => /[^<>{}"'/=\s]+/,
 
-    attribute_value: _ => /[^<>{}"'=\s]+/,
+    attribute_value: _ => /[^<>{}"'=\s][^<>{}"'\s]*/,
 
-    text: _ => /[^<>{}&\s]([^<>{}&]*[^<>{}&\s])?/,
+    // `<` and `&` are text unless they can start a tag or an entity.
+    text: _ => {
+      const char = /[^<{}&\s]|<+[^<{}&\sA-Za-z\/!?]|&+[^<{}&\sA-Za-z#]/;
+      const space = /[<&]*\s/;
+      return token(choice(
+        seq(char, optional(seq(repeat(choice(char, space)), char))),
+        seq(/[<&]+\s/, repeat(choice(char, space)), char),
+        '&',
+      ));
+    },
   },
 });
 
